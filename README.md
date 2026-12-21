@@ -2,6 +2,12 @@
 
 A complete static website with three story recordings exported from the supplied Audacity projects. No build tools or installation are needed.
 
+## Latest experience changes
+
+The homepage says "Pick a tape. Let it Cook" and "Made for a good night's sleep." The footer credits "Stories by: Lemons & Letters". Cassette selection uses swiping, dragging, horizontal scrolling, or the keyboard's left/right keys, with no arrow controls or counter. Motion is always enabled. The bedroom has no captions, volume slider, manual light slider, or sleep timer. Its lighting follows playback from warm light at the beginning to darkness at the ending; pausing holds the current light and starting a new story restores it.
+
+For an existing copy with the assets already uploaded, only `index.html`, `app.js`, and `sleep-experience.css` need replacing or adding. Upload these files at the repository root and commit them. The recordings and images keep their existing paths.
+
 ## Publish on GitHub Pages
 
 1. Sign into https://github.com and create a repository named `porcini-cassettes`.
