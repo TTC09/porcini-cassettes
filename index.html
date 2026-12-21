@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#eddfc8"><meta name="description" content="Three little worlds on tape. A quiet, illustrated story library for the end of the day."><title>Porcini Cassette's — stories to drift away to</title>
+<link rel="preload" as="image" href="assets/porcini.png"><link rel="icon" type="image/png" href="assets/porcini.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="porcini.css"><link rel="stylesheet" href="sleep-palette.css"><link rel="stylesheet" href="real-cassettes.css"><link rel="preload" as="image" href="assets/tired-moon.png">
+</head>
+<body class="booting">
+<section class="loading-screen" id="loading-screen" role="status" aria-label="Preparing Porcini Cassette's"><div class="loading-art"><img src="assets/porcini.png" width="160" height="150" alt="A realistic porcini mushroom" fetchpriority="high"><span class="mushroom-shadow" aria-hidden="true"></span></div><p>Porcini Cassette's</p><span>A softer night is on its way.</span></section>
+<div class="grain" aria-hidden="true"></div>
+<main id="library" class="library" inert>
+ <header><a class="brand" href="#" aria-label="Porcini Cassette's home"><img class="brand-mushroom" src="assets/porcini.png" width="56" height="53" alt=""><span>Porcini Cassette's<small>A LITTLE LIBRARY FOR THE NIGHT</small></span></a><button class="text-button" id="recordings" aria-label="About the stories">The stories <span class="tiny-tape" aria-hidden="true">▣</span></button></header>
+ <section class="intro"><span class="eyebrow">SOOTHING YOU TO SLEEP</span><h1>Night time stories<br>for little <em>Porcini</em></h1><p>Pick a tape. Let is cook.</p></section>
+ <section class="collection" aria-label="Story cassette collection">
+  <div class="wheel-area"><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div><span class="orbit-star" aria-hidden="true">✧</span><div class="wheel" id="wheel"></div><div class="wheel-controls"><button class="round-button" id="previous" aria-label="Previous story">‹</button><span id="position" aria-live="polite">01 <span>/ 03</span></span><button class="round-button" id="next" aria-label="Next story">›</button></div><button class="surprise-button" id="surprise">Up to you, Porcini <span aria-hidden="true">✧</span></button></div>
+  <aside class="story-info" id="story-info" aria-live="polite"><span class="eyebrow" id="story-number"></span><h2 id="story-title"></h2><div class="tags" id="tags"></div><p id="story-description"></p><button class="enter-button" id="enter">Step inside <span aria-hidden="true">✧</span></button><span class="listen-hint">Click the tape to enter its world.</span></aside>
+ </section>
+ <footer><span>Made for listening. Made for letting go.</span><span class="footer-note">THREE TAPES · A THOUSAND GOOD NIGHTS</span><button id="motion" class="text-button" aria-pressed="false">Motion on</button></footer>
+</main>
+<section class="room" id="room" hidden aria-label="Your listening room">
+ <svg class="room-art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#3b2927"/><stop offset="1" stop-color="#654332"/></linearGradient>
+  <radialGradient id="lampglow"><stop stop-color="#eab46f" stop-opacity=".63"/><stop offset=".5" stop-color="#c18444" stop-opacity=".17"/><stop offset="1" stop-color="#bc713d" stop-opacity="0"/></radialGradient>
+  <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#392923"/><stop offset="1" stop-color="#181619"/></linearGradient>
+  <linearGradient id="quilt" x2="0.2" y2="1"><stop stop-color="#a88266"/><stop offset=".5" stop-color="#735240"/><stop offset="1" stop-color="#4a332d"/></linearGradient>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101f31"/><stop offset="1" stop-color="#354052"/></linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+  <pattern id="quiltlines" width="105" height="90" patternUnits="userSpaceOnUse"><path d="M0 0L105 90M105 0L0 90" stroke="#dbc1a1" stroke-opacity=".08" fill="none"/></pattern>
+ </defs>
+ <path fill="url(#wall)" d="M0 0H1600V1000H0Z"/><path fill="#302723" d="M0 760L1600 720V1000H0Z"/><path fill="url(#floor)" d="M0 775L1600 735V1000H0Z"/>
+ <path d="M0 805L1600 765M0 880L1600 805M200 1000L660 770M1150 1000L1100 760M1550 1000L1400 745" stroke="#9b7250" stroke-opacity=".09" fill="none"/>
+ <ellipse cx="610" cy="410" rx="640" ry="590" fill="url(#lampglow)"/>
+ <g transform="translate(1010 100)"><rect width="355" height="475" rx="9" fill="#241f21"/><rect x="13" y="13" width="329" height="448" rx="3" fill="url(#sky)"/><circle cx="260" cy="85" r="28" fill="#f2d6a0" opacity=".75"/><circle cx="271" cy="75" r="26" fill="#17263a"/><g fill="#e0cbb0" opacity=".55"><circle cx="68" cy="80" r="1.5"/><circle cx="160" cy="42" r="1.5"/><circle cx="220" cy="171" r="1"/><circle cx="100" cy="215" r="1.5"/></g><path fill="#1c2932" d="M13 360L70 325L115 350L180 295L240 340L342 315V461H13Z"/><path d="M175 13V461M13 240H342" stroke="#4d3b30" stroke-width="14"/><path d="M-35-15Q40 130 0 500L-65 505V-15ZM390-15Q320 150 350 500L420 505V-15Z" fill="#655043"/><path d="M-23 20Q4 260-30 470M389 20Q355 260 390 470" fill="none" stroke="#a38060" stroke-opacity=".2" stroke-width="8"/></g>
+ <g transform="translate(230 175)"><rect width="190" height="235" fill="#5a3d2b"/><rect x="10" y="10" width="170" height="215" fill="#bda37e"/><rect x="22" y="22" width="146" height="191" fill="#6e786b"/><circle cx="96" cy="84" r="30" fill="#c3ac84"/><path d="M22 167Q60 108 94 170Q135 108 168 158V213H22Z" fill="#394f48"/><path d="M22 185Q70 150 110 190Q140 160 168 182V213H22Z" fill="#263d37"/></g>
+ <g><path d="M725 565Q725 530 760 530H1480Q1510 530 1510 565V820H725Z" fill="#342824"/><path d="M762 562H1465V754H762Z" fill="#77563e"/><path d="M790 590H1440" stroke="#a67a52" stroke-opacity=".25" stroke-width="2"/>
+ <path d="M700 675Q1090 600 1438 669L1600 957L674 1000L570 867Z" fill="#4b3930"/><path d="M744 670Q1100 624 1440 679L1530 825L672 894Z" fill="#c0a789"/><path d="M801 642Q853 607 984 635L1030 713Q900 736 797 708Z" fill="#d1b89a"/><path d="M1050 636Q1170 606 1331 650L1380 715Q1210 736 1093 712Z" fill="#baa184"/>
+ <path d="M707 751Q1110 698 1483 754L1600 1000H588Z" fill="url(#quilt)"/><path d="M707 751Q1110 698 1483 754L1600 1000H588Z" fill="url(#quiltlines)"/><path d="M707 751Q1070 773 1483 754" stroke="#d2ae89" stroke-opacity=".25" stroke-width="6" fill="none"/><path d="M895 773L820 1000M1220 772L1280 1000M1415 800L1510 1000" stroke="#352720" stroke-opacity=".13" stroke-width="10"/>
+ </g>
+ <g transform="translate(395 595)"><path d="M0 70H285V90H0Z" fill="#8b6040"/><path d="M15 90H270V300H15Z" fill="#51392a"/><path d="M30 110H254V185H30Z" fill="#63442e"/><circle cx="144" cy="148" r="5" fill="#b78c57"/><path d="M35 299V335M250 299V335" stroke="#35271f" stroke-width="15"/><ellipse cx="135" cy="60" rx="38" ry="9" fill="#3d2e25"/><path d="M135 58V-100" stroke="#9a7244" stroke-width="8"/><path d="M85-160H185L213-57H57Z" fill="#d8af74"/><path d="M85-160H185L213-57H57Z" fill="#ffda99" opacity=".35"/><ellipse cx="135" cy="-57" rx="78" ry="9" fill="#f2ce92"/><path d="M214 50H270V58H214ZM207 39H262V49H207Z" fill="#b99775"/><path d="M217 32H268V39H217Z" fill="#57665b"/></g>
+ <ellipse cx="530" cy="560" rx="270" ry="260" fill="url(#lampglow)" opacity=".45"/>
+ <g transform="translate(100 670)"><path d="M0 30H90L72 145H18Z" fill="#76543c"/><path d="M45 35Q5-110-20-110Q-35-40 45 35M45 35Q20-160 65-180Q110-110 45 35M45 35Q125-130 145-95Q150-10 45 35" fill="#33473b"/><path d="M45 35L50-110" stroke="#637455" fill="none" stroke-width="3"/></g>
+ </svg>
+ <div class="room-shade" id="room-shade"></div><header class="room-header"><button class="text-button" id="back">‹ Back to the tapes</button><span class="room-brand"><img src="assets/porcini.png" alt="" width="28" height="26">Porcini Cassette's</span><button class="text-button" id="room-settings" aria-label="About the stories">The stories</button></header>
+ <div class="room-caption"><span class="eyebrow">YOU'RE HERE. THAT'S ENOUGH.</span><h2 id="room-title">A softer place.</h2><p>Let the story do the rest.</p></div>
+ <div class="player-wrap"><div class="player"><div class="player-title"><span class="now-playing">TONIGHT'S TAPE</span><strong id="playing-title"></strong><span id="audio-status">Ready when you are</span></div><button class="play-button" id="play" aria-label="Play story">▶</button><div class="timeline"><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Playback position"><div class="time-row"><span id="elapsed">0:00</span><span id="duration">0:00</span></div></div><label class="volume-label">Volume<input id="volume" type="range" min="0" max="1" step=".01" value=".7" aria-label="Volume"></label></div>
+ <div class="room-options"><label>Lamplight <input id="light" type="range" min="0" max="75" value="20" aria-label="Dim bedroom lighting"></label><label>Sleep timer <select id="sleep" aria-label="Sleep timer"><option value="0">Off</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select><span id="timer-status" aria-live="polite"></span></label></div></div>
+</section>
+<div class="portal" id="portal" aria-hidden="true"><span>leave the day outside.</span></div>
+<dialog id="recording-dialog"><button class="dialog-close round-button" id="close-dialog" aria-label="Close story details">×</button><div class="recorder-art" aria-hidden="true"><div class="recorder-label">PORCINI CASSETTE'S <span>SIDE A</span></div><div class="recorder-window"><span class="dialog-spool"></span><span class="dialog-tape"></span><span class="dialog-spool"></span></div><div class="recorder-caption">THREE LITTLE WORLDS. ONE QUIET NIGHT.</div></div><span class="eyebrow">ON THE TAPES</span><h2>A story for<br>every kind of night.</h2><p>Recorded with care, ready whenever you are. Choose a cassette, settle in, and let the story do the rest.</p><div id="recording-list"></div><p class="small-note" id="storage-status">Forest ambience: Night Woods by widgetstudios. Rain: Light Rain by soundrecorder7. Waves: Gentle Waves – Quiet Beach by amholma. All three ambience sources are CC0.</p></dialog>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div><audio id="audio" preload="metadata"></audio>
+<script src="app.js"></script>
+</body></html>

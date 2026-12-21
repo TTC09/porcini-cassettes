@@ -1,0 +1,36 @@
+:root{--bg:#f5f0e6;color-scheme:light}
+body{background:#f5f0e6}
+.library{--gold:#8a5939;--muted:#756d5f;position:relative;isolation:isolate;background:#f5f0e6;color:#393c32}
+.library:before,.library:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
+.library:before{background:url('assets/cassette-background.jpg') center center/cover no-repeat;filter:saturate(.65)}
+.library:after{background:linear-gradient(110deg,rgba(249,245,235,.90),rgba(246,241,230,.84) 55%,rgba(249,245,235,.91))}
+.brand{font-size:30px;gap:11px;color:#433d30;white-space:nowrap}
+.brand small{font-size:8px;letter-spacing:2px;color:#72694f}
+.brand-mushroom{width:56px;height:53px;object-fit:contain;filter:drop-shadow(0 3px 3px #77503318)}
+.library .text-button{color:#655f51}.library .text-button:hover{color:#8b5233}
+.library .intro h1 em{color:#936946}.library .intro p{color:#726b60}
+.library .story-info p{color:#6b6659}.library .tags span{color:#685b49;border-color:#8d785e50;background:#f9f5ec70}
+.library .listen-hint{color:#7c7567}.library .enter-button{border-color:#9c7a55;color:#865532}
+.library .round-button{border-color:#8a78594f;background:#f6f0e54d;color:#584c3e}
+.library .round-button:hover{background:#f6ead5;border-color:#886846}
+.library #position span{color:#928775}.library footer{color:#736d61;border-color:#8c79592e}
+.orbit-one{border-color:#85735321}.orbit-two{border-color:#85735312}
+.cassette{box-shadow:0 22px 34px #3a302e35,inset 0 2px 2px #ffffff40,inset 0 -3px 2px #000b,0 0 0 1px #464c50}
+.cassette.active:hover{box-shadow:0 24px 42px #3a302e45,0 0 45px #e4bc7812,inset 0 2px 2px #ffffff40}
+.wheel{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}.wheel:active{cursor:grabbing}
+.surprise-button{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;padding:10px 18px;min-height:42px;border-radius:30px;border:1px solid #92734e66;background:#f6f0e6bd;color:#795437;font:13px var(--sans);box-shadow:0 3px 14px #66523b09;transition:background .2s,box-shadow .2s}
+.surprise-button:hover{background:#efe2cb;box-shadow:0 4px 16px #66523b18}.surprise-button span{font-size:19px}
+.wheel-controls{bottom:59px}.story-info.hovered{filter:none}.story-info.hovered h2{color:#865c3d;transition:color .3s}
+.room{color:#eee5d3;color-scheme:dark}.room-brand{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}.room-brand img{object-fit:contain}.room .eyebrow{color:#e5b779}
+dialog{color-scheme:dark}dialog .eyebrow{color:#e5b779}
+.loading-screen{position:fixed;inset:0;z-index:60;background:#f5f0e6;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#4c4435;transition:opacity .4s ease,visibility 0s .4s}
+.loading-screen[hidden]{display:none}.loading-screen p{font:36px var(--serif);margin:24px 0 9px}.loading-screen>span{font-size:12px;letter-spacing:1.3px;color:#86745d}
+.loading-art{position:relative;width:160px;height:173px;display:grid;place-items:start center}
+.loading-art img{width:160px;height:150px;object-fit:contain;position:relative;z-index:1;animation:porcini-hop 950ms ease-in-out infinite}
+.mushroom-shadow{position:absolute;bottom:0;left:35px;width:90px;height:10px;border-radius:50%;background:#6e543b25;filter:blur(5px);animation:porcini-shadow 950ms ease-in-out infinite}
+@keyframes porcini-hop{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+@keyframes porcini-shadow{0%,100%{transform:scaleX(1);opacity:.8}50%{transform:scaleX(.8);opacity:.45}}
+body.booting{overflow:hidden}body.booting .library{visibility:hidden}.is-ready .loading-screen{opacity:0;visibility:hidden}
+@media(max-width:650px){.brand{font-size:23px;gap:6px}.brand-mushroom{width:40px;height:42px}.brand small{font-size:6px;letter-spacing:1px}.library header{gap:10px}.library header .text-button{font-size:11px}.tiny-tape{display:none}.surprise-button{font-size:12px;padding:8px 16px;bottom:-4px;min-height:40px}.wheel-controls{bottom:49px}.story-info{padding-top:29px}.room-brand{font-size:18px;gap:6px}.room-brand img{width:24px;height:24px}.loading-screen p{font-size:32px}.loading-screen>span{font-size:11px}}
+@media(max-width:360px){.brand{font-size:20px}.brand-mushroom{width:34px;height:38px}.brand small{font-size:5px;letter-spacing:.7px}.library header .text-button{font-size:10px}.room-brand{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.loading-art img,.mushroom-shadow{animation:none}}
