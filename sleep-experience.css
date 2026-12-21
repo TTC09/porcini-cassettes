@@ -1,0 +1,15 @@
+/* The room darkens with playback while its controls remain available. */
+.room-shade{opacity:.2;transition:opacity .6s linear}
+.room-art{transition:filter .6s linear;filter:saturate(calc(1 - var(--story-progress,0)*.25))}
+.player{display:grid;grid-template-columns:minmax(150px,200px) 54px minmax(120px,1fr)}
+.player-title{width:auto}
+.player .timeline{min-width:0;width:100%}
+.library .story-credit{font-size:13px;line-height:1.5;color:#533f2c;text-align:right}
+.surprise-button{bottom:28px}
+@media(max-width:700px){
+  .player{grid-template-columns:minmax(0,1fr) 47px;gap:16px}
+  .player .timeline{grid-column:1 / -1}
+  .library footer{gap:14px;align-items:center;flex-wrap:wrap}
+  .library .story-credit{font-size:12px}
+  .surprise-button{bottom:8px}
+}
