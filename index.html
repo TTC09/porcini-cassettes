@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#eddfc8"><meta name="description" content="Three little worlds on tape. A quiet, illustrated story library for the end of the day."><title>Porcini Cassette's — stories to drift away to</title>
-<link rel="preload" as="image" href="assets/porcini.png"><link rel="icon" type="image/png" href="assets/porcini.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="porcini.css"><link rel="stylesheet" href="sleep-palette.css"><link rel="stylesheet" href="real-cassettes.css"><link rel="stylesheet" href="sleep-experience.css?v=3"><link rel="preload" as="image" href="assets/tired-moon.png">
+<link rel="preload" as="image" href="assets/porcini.png"><link rel="icon" type="image/png" href="assets/porcini.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="porcini.css"><link rel="stylesheet" href="sleep-palette.css"><link rel="stylesheet" href="real-cassettes.css"><link rel="stylesheet" href="sleep-experience.css?v=4"><link rel="stylesheet" href="unlock.css?v=4"><link rel="preload" as="image" href="assets/tired-moon.png">
 </head>
-<body class="booting">
+<body class="booting locked">
 <section class="loading-screen" id="loading-screen" role="status" aria-label="Preparing Porcini Cassette's"><div class="loading-art"><img src="assets/porcini.png" width="160" height="150" alt="A realistic porcini mushroom" fetchpriority="high"><span class="mushroom-shadow" aria-hidden="true"></span></div><p>Porcini Cassette's</p><span>A softer night is on its way.</span></section>
+<section id="unlock-page" class="unlock-page" hidden aria-labelledby="unlock-title">
+ <div class="unlock-wrap"><div class="unlock-brand"><img src="assets/porcini.png" width="44" height="44" alt=""><span>Porcini Cassette's</span></div>
+ <div class="unlock-cassette" aria-hidden="true"><img src="assets/tired-moon.png" width="800" height="512" alt=""><span class="unlock-tape-label">Just for us.</span></div>
+ <span class="eyebrow">A LITTLE WORLD, JUST FOR TWO</span><h1 id="unlock-title">Our little night library.</h1><p class="unlock-copy">A familiar code. A softer place to land.</p>
+ <form id="unlock-form" class="unlock-form"><label for="unlock-code">Our shared code</label><div class="unlock-input-wrap"><input id="unlock-code" type="password" placeholder="Enter our code" autocomplete="current-password" autocapitalize="none" spellcheck="false" maxlength="128" required aria-describedby="unlock-status unlock-remember"></div><button id="unlock-submit" type="submit">Unlock the tapes</button><p id="unlock-status" role="status" aria-live="polite"></p><p id="unlock-remember" class="unlock-remember">This browser will remember for seven days.</p></form></div>
+</section>
 <div class="grain" aria-hidden="true"></div>
-<main id="library" class="library" inert>
+<main id="library" class="library" hidden inert>
  <header><a class="brand" href="#" aria-label="Porcini Cassette's home"><img class="brand-mushroom" src="assets/porcini.png" width="56" height="53" alt=""><span>Porcini Cassette's<small>A LITTLE LIBRARY FOR THE NIGHT</small></span></a><button class="text-button" id="recordings" aria-label="About the stories">The stories <span class="tiny-tape" aria-hidden="true">▣</span></button></header>
  <section class="intro"><span class="eyebrow">SOOTHING YOU TO SLEEP</span><h1>Night time stories<br>for little <em>Porcini</em></h1><p>Pick a tape. Let it Cook</p></section>
  <section class="collection" aria-label="Story cassette collection">
   <div class="wheel-area"><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div><span class="orbit-star" aria-hidden="true">✧</span><div class="wheel" id="wheel"></div><button class="surprise-button" id="surprise">Up to you, Porcini <span aria-hidden="true">✧</span></button></div>
   <aside class="story-info" id="story-info" aria-live="polite"><span class="eyebrow" id="story-number"></span><h2 id="story-title"></h2><div class="tags" id="tags"></div><p id="story-description"></p><button class="enter-button" id="enter">Step inside <span aria-hidden="true">✧</span></button><span class="listen-hint">Click the tape to enter its world.</span></aside>
  </section>
- <footer><span>Made for a good night's sleep.</span><span class="footer-note">THREE TAPES · A THOUSAND GOOD NIGHTS</span><span class="story-credit">Stories by: Lemons &amp; Letters</span></footer>
+ <footer><span>Made for a good night's sleep.</span><span class="footer-note">THREE TAPES · A THOUSAND GOOD NIGHTS</span><span class="story-credit">Stories by: Lemons &amp; Letters</span><button id="lock-tapes" class="text-button unlock-lock-button">Lock tapes</button></footer>
 </main>
 <section class="room" id="room" hidden aria-label="Your listening room">
  <svg class="room-art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -53,5 +59,5 @@
  <footer class="story-panel-footer"><span>Stories by: Lemons &amp; Letters</span><details><summary>Ambience credits</summary><p id="storage-status">Forest: <a href="https://freesound.org/people/widgetstudios/sounds/532301/" target="_blank" rel="noopener noreferrer">Night Woods by widgetstudios</a>. Rain: <a href="https://freesound.org/people/soundrecorder7/sounds/167034/" target="_blank" rel="noopener noreferrer">Light Rain by soundrecorder7</a>. Waves: <a href="https://freesound.org/people/amholma/sounds/376795/" target="_blank" rel="noopener noreferrer">Gentle Waves – Quiet Beach by amholma</a>. All three ambience sources are CC0.</p></details></footer>
 </dialog>
 <div id="announcement" class="sr-only" role="status" aria-live="polite"></div><audio id="audio" preload="metadata"></audio>
-<script src="app.js?v=3"></script>
+<script src="unlock.js?v=4"></script><script src="app.js?v=4"></script>
 </body></html>
