@@ -85,7 +85,32 @@ audio.addEventListener('durationchange',()=>{$('duration').textContent=clock(aud
 audio.addEventListener('loadedmetadata',()=>{$('duration').textContent=clock(audio.duration);updateRoomLighting()});audio.addEventListener('timeupdate',()=>{updateRoomLighting();$('elapsed').textContent=clock(audio.currentTime);$('seek').value=Number.isFinite(audio.duration)&&audio.duration>0?audio.currentTime/audio.duration*100:0});$('seek').addEventListener('input',()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=Number($('seek').value)/100*audio.duration});
 function showRecordings(){renderRecordings();$('recording-dialog').showModal()}
 $('recordings').onclick=showRecordings;$('room-settings').onclick=showRecordings;$('close-dialog').onclick=()=>$('recording-dialog').close();$('recording-dialog').addEventListener('click',e=>{if(e.target===$('recording-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
-function renderRecordings(){$('recording-list').replaceChildren(...stories.map((s,i)=>{const row=document.createElement('div');row.className='recording-row';const title=document.createElement('strong');title.textContent=s.title;const status=document.createElement('span');status.className='file-status';status.textContent=['Moonlight and forest insects · 4:44','Woodland and gentle rain · 4:53','Ocean dreams and soft waves · 6:20'][i];row.append(title,status);return row}))}
+function renderRecordings(){
+  const durations=['4:44','4:53','6:20'];
+  const settings=['Moonlight & forest insects','Woodland & gentle rain','Ocean dreams & soft waves'];
+  $('recording-list').replaceChildren(...stories.map((s,i)=>{
+    const card=document.createElement('button');
+    card.type='button';card.className='story-tape-card';
+    card.setAttribute('aria-label',`Listen to ${s.title}, ${durations[i]}`);
+    const visual=document.createElement('span');visual.className='story-tape-visual';visual.setAttribute('aria-hidden','true');
+    const art=document.createElement('img');art.src=s.art;art.alt='';art.width=800;art.height=512;
+    const print=document.createElement('span');print.className='story-tape-print';print.innerHTML=s.label;
+    visual.append(art,print);
+    const copy=document.createElement('span');copy.className='story-tape-copy';
+    const title=document.createElement('strong');title.textContent=s.title;
+    const setting=document.createElement('span');setting.className='story-tape-setting';setting.textContent=settings[i];
+    const meta=document.createElement('span');meta.className='story-tape-meta';
+    const duration=document.createElement('span');duration.textContent=`${s.tags[0]} · ${durations[i]}`;
+    const listen=document.createElement('span');listen.className='story-tape-listen';listen.innerHTML='<span aria-hidden="true">▶</span> Listen';
+    meta.append(duration,listen);copy.append(title,setting,meta);card.append(visual,copy);
+    card.addEventListener('click',()=>{
+      if(travelling)return;
+      clearTimeout(randomTimer);cancelAnimationFrame(wheelFrame);
+      selected=i;turn=i;visualTurn=i;update();$('recording-dialog').close();enterRoom();
+    });
+    return card;
+  }));
+}
 update();
 
 const loadingStarted=performance.now();

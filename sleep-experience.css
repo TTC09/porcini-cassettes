@@ -13,3 +13,53 @@
   .library .story-credit{font-size:12px}
   .surprise-button{bottom:8px}
 }
+
+/* A little tape collection, using the same physical cassettes as the wheel. */
+#recording-dialog{width:min(800px,calc(100vw - 32px));max-width:800px;max-height:calc(100svh - 40px);padding:30px 34px 24px;border:1px solid #a78d6870;border-radius:22px;background:radial-gradient(ellipse at 10% 0,#fff9e9a6,transparent 65%),#eee1ca;color:#332b22;box-shadow:0 30px 100px #19130f66,inset 0 0 0 5px #fff8e62b;overflow:auto;scrollbar-width:thin;scrollbar-color:#a58b68 transparent}
+#recording-dialog::backdrop{background:#30261ed1;backdrop-filter:blur(12px)}
+#recording-dialog .dialog-close{position:sticky;float:right;top:0;right:auto;z-index:3;width:40px;height:40px;margin:0 0 -40px;border:1px solid #8c765b66;background:#f3e8d6ed;color:#493725;font-size:25px;line-height:1}
+.story-panel-header{padding:0 48px 24px 0;border-bottom:1px solid #9e82613b}
+.story-panel-brand{display:flex;align-items:center;gap:10px;margin-bottom:25px;font:19px var(--serif);color:#493b2c}
+.story-panel-brand img{object-fit:contain;filter:drop-shadow(0 3px 3px #493b2c20)}
+#recording-dialog .eyebrow{display:block;color:#71583c;font-size:11px;letter-spacing:2.5px}
+#recording-dialog h2{font:400 clamp(31px,4vw,42px)/1.08 var(--serif);letter-spacing:-.7px;margin:12px 0 14px;color:#332b22}
+#recording-dialog h2 em{font-weight:400;color:#795737}
+#recording-dialog .story-panel-note{margin:0;font:16px/1.6 var(--sans);color:#65513b}
+.story-panel-list{display:grid;gap:12px;margin-top:22px}
+.story-tape-card{width:100%;display:grid;grid-template-columns:190px minmax(0,1fr);gap:25px;align-items:center;text-align:left;padding:16px 20px;border:1px solid #ad947447;border-radius:13px;background:linear-gradient(120deg,#f8efdfb8,#f3e7d23d);color:#332b22;box-shadow:0 3px 12px #5c442109;transition:background .25s,border-color .25s,transform .25s}
+.story-tape-card:hover,.story-tape-card:focus-visible{background:#fcf4e6;border-color:#8e735596;transform:translateY(-2px)}
+.story-tape-visual{position:relative;display:block;aspect-ratio:800/512;transform:rotate(-3deg);transition:transform .35s}
+.story-tape-card:nth-child(2) .story-tape-visual{transform:rotate(2deg)}
+.story-tape-card:nth-child(3) .story-tape-visual{transform:rotate(-1.5deg)}
+.story-tape-card:hover .story-tape-visual{transform:rotate(0) translateY(-2px)}
+.story-tape-visual img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 6px #493c2d2e)}
+.story-tape-print{position:absolute;top:21%;left:16%;right:16%;color:#2d302c;font:italic 10px/1.05 var(--serif);text-align:center;transform:rotate(-.4deg)}
+.story-tape-copy{display:block;min-width:0}
+.story-tape-copy strong{display:block;font:400 24px/1.15 var(--serif);letter-spacing:-.3px;color:#332b22}
+.story-tape-setting{display:block;font:13px/1.5 var(--sans);color:#6d5942;margin-top:7px}
+.story-tape-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;font:12px/1.4 var(--sans);color:#71593e}
+.story-tape-listen{display:inline-flex;align-items:center;gap:7px;color:#503c29;font-size:13px}
+.story-tape-listen>span{display:grid;place-items:center;width:26px;height:26px;border:1px solid #ac94705e;border-radius:50%;font-size:9px;background:#e8d6b782;padding-left:2px}
+.story-panel-footer{margin-top:24px;padding-top:18px;border-top:1px solid #9e82613b;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;color:#6d573e;font:12px/1.6 var(--sans)}
+.story-panel-footer details{max-width:100%;text-align:right}
+.story-panel-footer summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.story-panel-footer summary::-webkit-details-marker{display:none}
+#recording-dialog .story-panel-footer p{font-size:12px;line-height:1.7;max-width:550px;text-align:left;margin:12px 0 0}
+.story-panel-footer a{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:540px){
+ #recording-dialog{width:calc(100vw - 20px);max-height:calc(100svh - 24px);padding:23px 18px 20px;border-radius:17px}
+ .story-panel-header{padding-right:28px;padding-bottom:21px}
+ .story-panel-brand{font-size:17px;gap:8px;margin-bottom:23px}
+ .story-panel-brand img{width:32px;height:32px}
+ #recording-dialog h2{font-size:34px}
+ #recording-dialog .story-panel-note{font-size:15px}
+ .story-tape-card{grid-template-columns:115px minmax(0,1fr);gap:15px;padding:15px 12px}
+ .story-tape-copy strong{font-size:20px;line-height:1.14}
+ .story-tape-setting{font-size:12px;margin-top:6px}
+ .story-tape-meta{gap:8px;margin-top:10px;font-size:12px}
+ .story-tape-listen{font-size:12px}
+ .story-tape-print{font-size:6.2px}
+ .story-panel-footer{font-size:12px;gap:8px}
+ .story-panel-footer details{text-align:left}
+}
+@media(max-width:360px){.story-tape-card{grid-template-columns:95px minmax(0,1fr);gap:12px;padding:14px 10px}.story-tape-copy strong{font-size:19px}.story-tape-print{font-size:5.2px}}
